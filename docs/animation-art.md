@@ -1,10 +1,8 @@
 # 像素工作室 0.2.0｜場景與角色素材
 
-此頁保留舊版製作紀錄。0.2.1 沿用房間空景，人物改用[依四張設定圖製作的角色與動作](character-art-021.md)。
+舊版角色圖集已移除，此頁保留 0.2.0 的動作配置與製作提示詞。0.2.1 沿用[房間空景](../Assets/studio.png)，人物改用[依四張設定圖製作的角色與動作](character-art-021.md)。
 
 內建 imagegen 製作。從[靜態工作室圖](studio-rpg-v2.png)取得空景，動態人物為四套獨立設計的虛構像素角色。原靜態設定頁保留供對照。底圖與圖集內嵌在 App 中，不需網路。
-
-[房間](../Assets/studio.png) · [Grok](../Assets/grok.png) · [Claude](../Assets/claude.png) · [Codex](../Assets/codex-clean.png) · [Antigravity](../Assets/antigravity.png)
 
 場景以 1000 × 1000 為邏輯尺寸，角色腳底為定位點。每份圖集按 4 欄 × 3 列讀取，第一列是四張步態，第二列為站立、揮手、咖啡和點心，第三列為用電腦、思考、驚訝和休息。遊戲依行走距離切換步態，反向移動時鏡像顯示。Codex 使用去背修訂版，原始帶灰底圖檔不打包。
 
