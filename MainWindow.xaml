@@ -1,0 +1,96 @@
+<Window x:Class="AgentPet.MainWindow"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="Agent Pet" Width="1000" Height="720"
+ Background="Transparent" WindowStyle="None" ResizeMode="NoResize"
+ AllowsTransparency="True" FontFamily="Segoe UI, Microsoft JhengHei UI" FontSize="14"
+ Foreground="#FFF4DA" UseLayoutRounding="True" TextOptions.TextFormattingMode="Display">
+ <Window.Resources>
+  <Style TargetType="Button">
+   <Setter Property="Cursor" Value="Hand"/>
+   <Setter Property="Padding" Value="11,8"/>
+   <Setter Property="Background" Value="#302C3C"/>
+   <Setter Property="Foreground" Value="#FFF4DA"/>
+   <Setter Property="FontWeight" Value="SemiBold"/>
+   <Setter Property="BorderThickness" Value="0"/>
+   <Setter Property="Template">
+    <Setter.Value>
+     <ControlTemplate TargetType="Button">
+      <Border x:Name="Face" Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}"
+        CornerRadius="7" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
+       <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="Center"/>
+      </Border>
+      <ControlTemplate.Triggers>
+       <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Face" Property="BorderBrush" Value="#FFC764"/><Setter TargetName="Face" Property="BorderThickness" Value="1"/></Trigger>
+       <Trigger Property="IsPressed" Value="True"><Setter TargetName="Face" Property="Opacity" Value="0.7"/></Trigger>
+       <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Face" Property="Opacity" Value="0.45"/></Trigger>
+      </ControlTemplate.Triggers>
+     </ControlTemplate>
+    </Setter.Value>
+   </Setter>
+  </Style>
+  <Style x:Key="IconKey" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+    <Setter Property="FontFamily" Value="Segoe MDL2 Assets"/>
+    <Setter Property="Padding" Value="8,5"/>
+    <Setter Property="Margin" Value="3,0,0,0"/>
+    <Setter Property="Background" Value="Transparent"/>
+    <Setter Property="MinWidth" Value="32"/>
+  </Style>
+ </Window.Resources>
+ <Border x:Name="Shell" Background="#161422" BorderBrush="#5A4C50" BorderThickness="1" CornerRadius="14">
+  <Grid>
+   <Grid.RowDefinitions><RowDefinition Height="48" x:Name="TopRow"/><RowDefinition/><RowDefinition Height="34" x:Name="FootRow"/></Grid.RowDefinitions>
+   <DockPanel x:Name="Heading" Background="Transparent" Margin="12,2,9,0" MouseLeftButtonDown="MoveWindow">
+    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+     <Button x:Name="Pin" Style="{StaticResource IconKey}" ToolTip="視窗置頂" Content="&#xE718;" Click="PinClick"/>
+     <Button x:Name="Small" Style="{StaticResource IconKey}" ToolTip="縮到右下角 (M)" Content="&#xE8A7;" Click="SmallClick"/>
+     <Button Style="{StaticResource IconKey}" ToolTip="隱藏到系統匣" Content="&#xE921;" Click="HideClick"/>
+     <Button Style="{StaticResource IconKey}" ToolTip="離開 Agent Pet" Content="&#xE8BB;" Click="ExitClick"/>
+    </StackPanel>
+    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+     <Image Width="25" Height="25" x:Name="Logo" RenderOptions.BitmapScalingMode="NearestNeighbor"/>
+     <TextBlock Text="AGENT PET" Margin="9,0,0,0" FontFamily="Consolas" Foreground="#FFD486" FontSize="18" FontWeight="Bold" VerticalAlignment="Center"/>
+     <TextBlock x:Name="SubTitle" Text="  /  像素工作室" Foreground="#CFC3C2" VerticalAlignment="Center"/>
+    </StackPanel>
+   </DockPanel>
+   <Grid Grid.Row="1" Margin="10,0" x:Name="BodyGrid">
+    <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="324" x:Name="BarColumn"/></Grid.ColumnDefinitions>
+    <Grid x:Name="Viewport" ClipToBounds="True" Background="#100E1A"
+     MouseWheel="ZoomMap" MouseLeftButtonDown="PanStart" MouseMove="PanMove" MouseLeftButtonUp="PanEnd" LostMouseCapture="EndCapture">
+     <Viewbox x:Name="Map" Stretch="Uniform">
+      <Canvas x:Name="Scene" Width="1000" Height="1000" ClipToBounds="True">
+       <Image Width="1000" Height="1000" Source="Assets/studio.png" RenderOptions.BitmapScalingMode="HighQuality"/>
+       <Canvas Width="1000" Height="1000" x:Name="Furniture"/>
+       <Canvas Width="1000" Height="1000" x:Name="Ambient" IsHitTestVisible="False">
+        <Rectangle x:Name="Tint" Width="1000" Height="1000" Fill="#332257" Opacity="0"/>
+       </Canvas>
+       <Canvas Width="1000" Height="1000" x:Name="People"/>
+       <Border x:Name="Speech" Background="#FEFFF0D1" BorderBrush="#321B26" BorderThickness="4" CornerRadius="12" Padding="15,10"
+        Visibility="Collapsed" IsHitTestVisible="False">
+        <TextBlock x:Name="Words" Foreground="#281F34" FontSize="23" FontWeight="Bold" MaxWidth="390" TextWrapping="Wrap"/>
+       </Border>
+      </Canvas>
+     </Viewbox>
+    </Grid>
+    <Border Grid.Column="1" Margin="10,0,0,0" x:Name="Sidebar" CornerRadius="10" Background="#211E2D">
+     <DockPanel Margin="13">
+      <UniformGrid Rows="1" x:Name="Tabs" DockPanel.Dock="Top" Margin="0,0,0,11"/>
+      <ScrollViewer x:Name="Scroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+       <StackPanel x:Name="Panel"/>
+      </ScrollViewer>
+     </DockPanel>
+    </Border>
+   </Grid>
+   <DockPanel x:Name="Foot" Grid.Row="2" Margin="15,1,13,2">
+    <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" VerticalAlignment="Center">
+     <TextBlock x:Name="Clock" FontFamily="Consolas" Foreground="#B2AFCA" VerticalAlignment="Center"/>
+     <Button Background="Transparent" Foreground="#FFCF75" x:Name="Wallet" Padding="10,3" Click="WalletClick"/>
+    </StackPanel>
+    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+     <Button x:Name="ResetZoom" ToolTip="回到全室總覽" Padding="6,2" Content="100%" Click="ResetClick"/>
+     <TextBlock x:Name="Status" Margin="10,0" VerticalAlignment="Center" Foreground="#C8C3D9" FontSize="12"/>
+    </StackPanel>
+   </DockPanel>
+  </Grid>
+ </Border>
+</Window>
